@@ -17,11 +17,18 @@ The Pipeline script is written to execute following steps in Jenkins.
 Jenkins configuration
 
 * Add a new Multibranch Pipeline project in Jenkins as explained in [Jenkins docs](https://jenkins.io/doc/book/pipeline/multibranch/#creating-a-multibranch-pipeline).  
-* For the branch source select Github instead of Git. If GitHub is not diplayed as an option, please install [Jenkins GitHub plugin](https://plugins.jenkins.io/github).
+* For the branch source select Github instead of Git. If GitHub is not displayed as an option, please install [Jenkins GitHub plugin](https://plugins.jenkins.io/github).
 * Add credentials for the repository and put your GitHub username as the Owner. Then select the repository.
-* Choose the discover branhes and discover pull requests stratergy. If you need to build pull requests automatically please choose form here.
+* Choose the discover branches and discover pull requests strategy. If you need to build pull requests automatically please choose from here.
 
+![Github config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/Github_config.png)
 
+* If your GitHub repository is very large and take few minutes to clone and you need to reduce that time you can add advanced clone behaviors. Click **Add** button and choose **Advanced clone behaviours**.
 
+    - Shallow clone and Shallow clone depth
+         When this option is selected Jenkins only checkout the repository with the history up to the specified depth. This option can speed up the cloning by limiting the size of fetch.
+    - Path of the reference repo to use during clone	
+         You can checkout a Git bare repository to the Jenkins server beforehand and set path to that repository here. Jenkins will use that repository as a reference when checkingout the project. This helps to reduce the checkout time and the disk space in the Jenkins server. More details are [here](https://support.cloudbees.com/hc/en-us/articles/115001728812-Using-a-Git-reference-repository).
+        
 
 
