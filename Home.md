@@ -40,6 +40,16 @@ These are the basic configurations we need to have to get build running with Jen
 
 I think most of the code in Jenkinsfile is self explanatory. So I will only explain things which I think non-trivial.
 
+- How to read project name and branch name inside Jenkinsfile?
+
+Job name has the following format : <Multibranch Project Name>/<branch_name>
+
+```groovy
+def jobnameparts = JOB_NAME.tokenize('/') as String[]
+def jobconsolename = jobnameparts[0]
+def branchname = jobnameparts[1]
+```
+
 - How to configure Jenkins Pipeline to use a custom workspace?
 
 ```groovy
@@ -52,5 +62,38 @@ agent {
 ```
 For the customWorkspace property you need to specify the relative path from the Jenkins working directory.
         
+- How to build another repository as a part of Pipeline build?
 
+```groovy
+dir('pipeline-sub') {
+    git branch: 'mybranch',
+    url: 'https://github.com/prasadlvi/pipeline-sub.git'
+    sh '''
+        cat README.md
+    '''
+}
+```
 
+- How to run a shell script inside Jenkins Pipeline build?
+
+```groovy
+sh '''
+    export prev_version='My previous version'
+    cd ..
+        export branch_name=${PWD##*/}
+        cd -
+        ./Build/test-script.sh
+'''
+```
+
+- How to read current build result inside Jenkins file?
+
+```groovy
+    if (currentBuild.result == null) {
+         currentBuild.result = 'SUCCESS'
+         // Do something
+    } else if(currentBuild.result == 'FAILURE' || currentBuild.result == 'UNSTABLE') {
+         // Do something             
+    }
+```
+<https://github.com/hpmtissera/pipeline/blob/master/Jenkinsfile#L67-L80>
