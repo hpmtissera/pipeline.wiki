@@ -23,7 +23,7 @@ Jenkins configuration
 * Add credentials for the repository and put your GitHub username as the Owner. Then select the repository.
 * Choose the discover branches and discover pull requests strategy. If you need to build pull requests automatically please choose from here.
 
-![Github config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/Github_config.png)
+![GitHub config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/Github_config.png)
 
 * If your GitHub repository is very large and take few minutes to clone and you need to reduce that time you can add advanced clone behaviors. Click **Add** button and choose **Advanced clone behaviours**.
 
@@ -34,7 +34,7 @@ Jenkins configuration
 
 * Under Build Configuration set Mode to by Jenkinsfiles and set path to Jenkinsfile.
 
-
+![Build config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/build_config.png)
         
 
 
