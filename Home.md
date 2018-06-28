@@ -40,7 +40,7 @@ These are the basic configurations we need to have to get build running with Jen
 
 I think most of the code in Jenkinsfile is self explanatory. So I will only explain things which I think non-trivial.
 
-- How to configure Jenkins Pipeline to use a custom workspace.
+- How to configure Jenkins Pipeline to use a custom workspace?
 
 ```groovy
 agent {
