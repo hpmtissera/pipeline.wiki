@@ -38,8 +38,19 @@ Jenkins configuration
 
 These are the basic configurations we need to have to get build running with Jenkins.
 
-I think most of the 
+I think most of the code in Jenkinsfile is self explanatory. So I will only explain things which I think non-trivial.
 
+- How to configure Jenkins Pipeline to use a custom workspace.
+
+```groovy
+agent {
+        node {
+            label 'master'
+            customWorkspace "${jobconsolename}"
+        }
+}
+```
+For the customWorkspace property you need to specify the relative path from the Jenkins working directory.
         
 
 
