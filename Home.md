@@ -164,6 +164,6 @@ sh '''
 Finally this is how to get current build duration. Please note that the variable output has "and counting" part because we are reading the value inside the Pipeline file and that mean build is not end yet.
 
 ```groovy
-    echo "Duration : ${currentBuild.durationString.replace(' and counting', '')}"
+echo "Duration : ${currentBuild.durationString.replace(' and counting', '')}"
 ```
 
