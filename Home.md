@@ -109,3 +109,56 @@ if (currentBuild.result == null) {
 ```
 DEFAULT_SUBJECT and DEFAULT_CONTENT can be configured in Jenkins > Manage Jenkins (Jenkins main configuration page) as shown in the screenshot ![Extended Email config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/email_notification.png)
 
+- How to send Slack / Mattermost notifications using Jenkins pipeline?
+
+```groovy
+ mattermostSend message: "${env.JOB_NAME} - #${env.BUILD_NUMBER} after ${currentBuild.durationString.replace(' and counting', '')} <${env.BUILD_URL}|Open>${summary}"
+```
+
+- How to get test results summary inside Jenkins file?
+
+```groovy
+def testResultAction = currentBuild.rawBuild.getAction(AbstractTestResultAction.class)
+if (testResultAction != null) {
+    def total = testResultAction.getTotalCount()
+    def failed = testResultAction.getFailCount()
+    def skipped = testResultAction.getSkipCount()
+
+    summary = "\nTest results:\n\t"
+    summary = summary + ("Passed: " + (total - failed - skipped))
+    summary = summary + (", Failed: " + failed)
+    summary = summary + (", Skipped: " + skipped)
+} else {
+    summary = "No tests found"
+}
+```
+
+- How to read a variable defined in the Jenkinsfile from inside a shell script?
+
+As I understand this has to be done in 3 steps. Please refer the source code to understand more clearly.
+
+Define the variable
+
+```groovy
+def jobconsolename = jobnameparts[0]
+```
+
+Export the variable
+
+```groovy
+environment {
+    jobconsolenameshell = "${jobconsolename}"
+}
+```
+
+Use the variable inside a shell script.
+
+```groovy
+sh "echo \$jobconsolenameshell"
+sh '''
+    echo 'inside shell script'
+    echo \$jobconsolenameshell
+'''
+```
+
+
