@@ -31,6 +31,10 @@ Jenkins configuration
          When this option is selected Jenkins only checkout the repository with the history up to the specified depth. This option can speed up the cloning by limiting the size of fetch.
     - Path of the reference repo to use during clone	
          You can checkout a Git bare repository to the Jenkins server beforehand and set path to that repository here. Jenkins will use that repository as a reference when checkingout the project. This helps to reduce the checkout time and the disk space in the Jenkins server. More details are [here](https://support.cloudbees.com/hc/en-us/articles/115001728812-Using-a-Git-reference-repository).
+
+* Under Build Configuration set Mode to by Jenkinsfiles and set path to Jenkinsfile.
+
+
         
 
 
