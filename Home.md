@@ -50,6 +50,8 @@ def jobconsolename = jobnameparts[0]
 def branchname = jobnameparts[1]
 ```
 
+<https://github.com/hpmtissera/pipeline/blob/master/Jenkinsfile#L2-L4>
+
 - How to configure Jenkins Pipeline to use a custom workspace?
 
 ```groovy
@@ -73,6 +75,7 @@ dir('pipeline-sub') {
     '''
 }
 ```
+<https://github.com/hpmtissera/pipeline/blob/master/Jenkinsfile#L40-L57>
 
 - How to run a shell script inside Jenkins Pipeline build?
 
@@ -85,15 +88,24 @@ sh '''
         ./Build/test-script.sh
 '''
 ```
+<https://github.com/hpmtissera/pipeline/blob/master/Jenkinsfile#L40-L57>
 
 - How to read current build result inside Jenkins file?
 
 ```groovy
-    if (currentBuild.result == null) {
-         currentBuild.result = 'SUCCESS'
-         // Do something
-    } else if(currentBuild.result == 'FAILURE' || currentBuild.result == 'UNSTABLE') {
-         // Do something             
-    }
+if (currentBuild.result == null) {
+    currentBuild.result = 'SUCCESS'
+    // Do something
+} else if(currentBuild.result == 'FAILURE' || currentBuild.result == 'UNSTABLE') {
+    // Do something             
+}
 ```
 <https://github.com/hpmtissera/pipeline/blob/master/Jenkinsfile#L67-L80>
+
+- How to send email notification in Jenkins pipeline.
+
+```groovy
+  emailext to: 'test@test.com test1@test.com', subject: '$DEFAULT_SUBJECT', body: '$DEFAULT_CONTENT'
+```
+DEFAULT_SUBJECT and DEFAULT_CONTENT can be configured in Jenkins > Manage Jenkins (Jenkins main configuration page) as shown in the screenshot ![Extended Email config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/email_notification.png)
+
