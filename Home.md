@@ -32,9 +32,14 @@ Jenkins configuration
     - Path of the reference repo to use during clone	
          You can checkout a Git bare repository to the Jenkins server beforehand and set path to that repository here. Jenkins will use that repository as a reference when checkingout the project. This helps to reduce the checkout time and the disk space in the Jenkins server. More details are [here](https://support.cloudbees.com/hc/en-us/articles/115001728812-Using-a-Git-reference-repository).
 
-* Under Build Configuration set Mode to by Jenkinsfiles and set path to Jenkinsfile.
+* Under Build Configuration set Mode to by Jenkinsfiles and set path to Jenkinsfile (In the example it has been set to Jenkinsfile because Jenkinsfile is located in the project root.
 
 ![Build config](https://github.com/hpmtissera/pipeline/blob/master/wiki/images/build_config.png)
+
+These are the basic configurations we need to have to get build running with Jenkins.
+
+I think most of the 
+
         
 
 
